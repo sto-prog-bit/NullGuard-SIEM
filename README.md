@@ -12,6 +12,30 @@ NullGuard is a rule-based Security Information and Event Management (SIEM) solut
 
 Built on top of Wazuh, NullGuard extends existing detection capabilities through custom security rules, native Linux telemetry collection, event normalization, a multi-stage correlation engine, and a dedicated investigation dashboard.
 
+## Detection Engineering & Incident Investigation
+
+Explore real-world detection logic and normalized security
+events collected during controlled laboratory simulations.
+
+| Resource | Description |
+|---|---|
+| [Detection Catalogue](docs/DETECTIONS.md) | Custom Windows and Linux detection rules |
+| [Incident Investigations](docs/INCIDENT_INVESTIGATION.md) | Seven multi-stage correlation scenarios |
+| [MITRE ATT&CK Mapping](docs/MITRE_ATTACK.md) | Recorded adversary technique annotations |
+| [Windows Events](log-samples/windows/) | Windows detection samples |
+| [Linux Events](log-samples/linux/) | Linux detection samples |
+| [Correlated Incidents](log-samples/correlated-incidents/) | Phase-by-phase incident evidence |
+
+### Detection Portfolio
+
+- 16 detection samples
+- 142 recorded events across selected detection rules
+- 7 multi-stage incident examples
+- 13 completed Phase 3 incident records
+
+Published event samples are pseudonymized extracts
+from the laboratory environment.
+
 ## Key Features
 
 - Custom Windows and Linux detection rules

@@ -1,0 +1,44 @@
+{
+  "scenario": "NG-CORR-007",
+  "severity": 14,
+  "phases": [
+    {
+      "phase": 1,
+      "offset_seconds": 0.0,
+      "rule_id": null,
+      "severity": null,
+      "mitre_ids": [],
+      "category": "LINUX",
+      "process_name": "sudo",
+      "hostname": "host-01",
+      "username": "user-01",
+      "actor_username": "user-01"
+    },
+    {
+      "phase": 2,
+      "offset_seconds": 22.84,
+      "rule_id": 100251,
+      "severity": 8,
+      "mitre_ids": [
+        "T1548.003"
+      ],
+      "detection": "Privileged shell via sudo",
+      "category": "LINUX",
+      "hostname": "host-01",
+      "username": "user-02",
+      "actor_username": "user-01",
+      "target_username": "user-02"
+    },
+    {
+      "phase": 3,
+      "offset_seconds": 38.546,
+      "rule_id": 550,
+      "severity": 7,
+      "mitre_ids": [
+        "T1565.001"
+      ],
+      "category": "FIM",
+      "hostname": "host-01"
+    }
+  ]
+}

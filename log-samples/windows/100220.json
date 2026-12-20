@@ -1,0 +1,12 @@
+{
+  "rule_id": 100220,
+  "severity": 5,
+  "mitre_ids": [],
+  "detection": "Local Administrators membership change",
+  "event_code": 4732,
+  "category": "WINDOWS",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-02",
+  "target_username": "user-01"
+}

@@ -1,0 +1,14 @@
+{
+  "rule_id": 100221,
+  "severity": 5,
+  "mitre_ids": [
+    "T1136.001"
+  ],
+  "detection": "Local account creation",
+  "event_code": 4720,
+  "category": "WINDOWS",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-02",
+  "target_username": "user-01"
+}

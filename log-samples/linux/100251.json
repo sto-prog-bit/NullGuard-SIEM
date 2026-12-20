@@ -1,0 +1,13 @@
+{
+  "rule_id": 100251,
+  "severity": 8,
+  "mitre_ids": [
+    "T1548.003"
+  ],
+  "detection": "Privileged shell via sudo",
+  "category": "LINUX",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-02",
+  "target_username": "user-01"
+}

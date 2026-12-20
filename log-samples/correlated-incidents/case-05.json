@@ -1,0 +1,56 @@
+{
+  "scenario": "NG-CORR-005",
+  "severity": 15,
+  "phases": [
+    {
+      "phase": 1,
+      "offset_seconds": 0.0,
+      "rule_id": 100230,
+      "severity": 12,
+      "mitre_ids": [
+        "T1059.001"
+      ],
+      "detection": "Suspicious encoded PowerShell execution",
+      "event_code": 1,
+      "category": "WINDOWS",
+      "process_name": "powershell.exe",
+      "hostname": "host-01",
+      "username": "user-01",
+      "actor_username": "user-01"
+    },
+    {
+      "phase": 2,
+      "offset_seconds": 7.788,
+      "rule_id": 100283,
+      "severity": 10,
+      "mitre_ids": [],
+      "detection": "Windows connection to a denylisted destination",
+      "event_code": 3,
+      "category": "WINDOWS",
+      "process_name": "powershell.exe",
+      "hostname": "host-01",
+      "username": "user-01",
+      "actor_username": "user-01",
+      "source_ip": "ip-01",
+      "destination_ip": "ip-02"
+    },
+    {
+      "phase": 3,
+      "offset_seconds": 76.645,
+      "rule_id": 100284,
+      "severity": 12,
+      "mitre_ids": [
+        "T1048"
+      ],
+      "detection": "Possible Windows upload to a denylisted destination",
+      "event_code": 3,
+      "category": "WINDOWS",
+      "process_name": "powershell.exe",
+      "hostname": "host-01",
+      "username": "user-01",
+      "actor_username": "user-01",
+      "source_ip": "ip-01",
+      "destination_ip": "ip-02"
+    }
+  ]
+}

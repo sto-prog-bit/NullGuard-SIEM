@@ -1,0 +1,13 @@
+{
+  "rule_id": 100250,
+  "severity": 10,
+  "mitre_ids": [
+    "T1110"
+  ],
+  "detection": "Repeated sudo authentication failures",
+  "category": "LINUX",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-01",
+  "target_username": "user-01"
+}
