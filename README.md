@@ -99,13 +99,13 @@ The investigation dashboard provides:
 
 ### Dashboard Screenshots
 
-![NullGuard Dashboard](file_000000003e748210ba80dd5c709641ec.webp)
+![NullGuard Dashboard](screenshots/dashboard_02.webp)
 
-![NullGuard Investigation](file_00000000a984821086ae3e9c2f027007.webp)
+![NullGuard Investigation](screenshots/dashboard_03.webp)
 
-![NullGuard Security Monitoring](file_00000000fcc0820aa5b966857bd7ebfc.png)
+![NullGuard Security Monitoring](screenshots/dashboard_04.png)
 
-![NullGuard Dashboard Analysis](file_000000001dc082468c215d901380f0ba.webp)
+![NullGuard Dashboard Analysis](screenshots/dashboard_01.webp)
 
 
 ## Future Development
@@ -132,3 +132,9 @@ The project will serve as the foundation for further research into adaptive SIEM
 
 Cybersecurity Student | CompTIA Security+ Certified | Senior Technical Support Specialist
 
+
+## Documentation
+
+- [Installation Guide](docs/INSTALLATION.md)
+- [Known Limitations](docs/LIMITATIONS.md)
+- [Evaluation Evidence](dashboard/NullGuard-Dashboard-v1.4/evidence/README.md)

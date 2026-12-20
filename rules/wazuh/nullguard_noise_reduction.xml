@@ -1,0 +1,8 @@
+<group name="syscheck,nullguard_noise_reduction,">
+  <rule id="100270" level="0">
+    <if_sid>750</if_sid>
+    <field name="file" type="pcre2">(?i)^HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Tcpip6?\\Parameters\\Interfaces\\</field>
+    <field name="value_name" type="pcre2">(?i)^(Dhcpv6LeaseObtainedTime|Dhcpv6MaxLeaseExpireTime|Dhcpv6T1|Dhcpv6T2|LeaseObtainedTime|LeaseTerminatesTime|T1|T2)$</field>
+    <description>NullGuard: Suppress routine DHCP lease timer metadata</description>
+  </rule>
+</group>

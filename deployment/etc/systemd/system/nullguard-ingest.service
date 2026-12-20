@@ -1,0 +1,18 @@
+[Unit]
+Description=NullGuard Automatic Event Ingestion
+After=wazuh-manager.service
+Wants=wazuh-manager.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/nullguard/nullguard
+ExecStart=/bin/bash -o pipefail -c '/usr/bin/tail -n +1 -F /var/ossec/logs/alerts/alerts.json | /usr/sbin/runuser -u nullguard -- /usr/bin/python3 -u /home/nullguard/nullguard/normalizer/live.py'
+Restart=on-failure
+RestartSec=5
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+{
+  "engine_version": "2.4-pam",
+  "engine_sha256": {
+    "correlation_service.py": "e20891b869fe6a5c532cda1e2d1129281e510a5cfd97e444927031afd7e2ee3c",
+    "health_gate.py": "d174d637f25e95540c572bc23c03c2d5920e885e70bdb45ba46c1879b92d226a",
+    "native_context.py": "6fe3ac18112593f08fed786a48f478dd8eea25034a78355c671b94c0be106b3e",
+    "nullguard_correlation_v2.py": "57f0cc9deb030fec6a25477119ca5ceccf89bd26b4afe22a633d3a15f1bdcd59",
+    "pam_telemetry.py": "5d0310cc275948e7e552801470e0f7a28c3089870eea4fd631a8a5ce0aa79aff"
+  },
+  "experiment": "synthetic scenario-conditioned replay variants",
+  "unit": "target scenario per isolated case",
+  "decision_threshold": "phase 3",
+  "cases": 140,
+  "TP": 70,
+  "FN": 0,
+  "FP": 0,
+  "TN": 70,
+  "recall": 1.0,
+  "precision": 1.0,
+  "fpr": 0.0,
+  "fnr": 0.0,
+  "accuracy": 1.0,
+  "other_full_cases": 0,
+  "limitations": [
+    "Positive variants share one fixture per scenario; not independent live attacks.",
+    "Negative cases include incomplete and context-mismatched chains, not a representative sample of normal traffic.",
+    "Tests run native context linking and correlation, not live collectors or Wazuh rules.",
+    "Metrics are scenario-conditioned and conditional on supplied input evidence."
+  ]
+}

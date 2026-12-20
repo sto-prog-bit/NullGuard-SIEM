@@ -1,0 +1,20 @@
+BEGIN { printf("NG-PAM-CONTEXT READY\n"); }
+uretprobe:/usr/lib/x86_64-linux-gnu/libpam.so.0.85.1:pam_authenticate
+/comm == "sudo"/
+{
+    $task = (struct task_struct *)curtask;
+    $leader = $task->group_leader;
+    $p = $leader->thread_pid;
+    $ns = $p->numbers[$p->level].ns->ns.inum;
+    if ($ns == $1 && $task->signal->tty != 0) {
+        printf("PAM_AUTH|%d|%d|%d|%d|%u|%llu|%llu|%s|%d\n",
+            pid(init), pid(curr_ns), uid, $task->cred->euid.val,
+            $ns, (uint64)$leader->start_boottime, nsecs,
+            $task->signal->tty->name, (int32)retval);
+    }
+}
+
+interval:s:10
+{
+    printf("NG-PAM-HEARTBEAT\n");
+}

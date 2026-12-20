@@ -1,0 +1,15 @@
+[Unit]
+Description=NullGuard File Upload Correlation Engine
+After=wazuh-manager.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/bin/bash -c 'set -o pipefail; tail -n +1 -F /var/ossec/logs/archives/archives.json | runuser -u nullguard -- /usr/bin/python3 -B /home/nullguard/nullguard/normalizer/upload_ingest.py'
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

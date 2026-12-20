@@ -1,0 +1,85 @@
+
+<group name="nullguard,windows,account_monitoring,">
+
+  <!-- Windows local account creation -->
+  <rule id="100221" level="5">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4720$</field>
+
+    <description>NullGuard: Account $(win.eventdata.targetUserName) created by $(win.eventdata.subjectUserName)</description>
+
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+
+    <group>account_created,</group>
+  </rule>
+
+  <!-- Member added to a local security group -->
+  <rule id="100223" level="6">
+    <if_sid>60144</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4732$</field>
+
+    <description>NullGuard: Member $(win.eventdata.memberSid) added to group $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName)</description>
+
+    <group>group_membership_changed,</group>
+  </rule>
+
+  <!-- Member added specifically to local Administrators -->
+  <rule id="100220" level="5">
+    <if_sid>60154</if_sid>
+
+    <field name="win.system.eventID" type="pcre2">^4732$</field>
+    <field name="win.eventdata.targetSid" type="pcre2">^S-1-5-32-544$</field>
+
+    <description>NullGuard: Local Administrators membership changed. Member: $(win.eventdata.memberSid), Actor: $(win.eventdata.subjectUserName)</description>
+
+    <mitre>
+      <id>T1098.007</id>
+    </mitre>
+
+    <group>privileged_group_change,account_changed,</group>
+  </rule>
+
+
+  <!-- Suspicious Administrators membership change -->
+<rule id="100224" level="12">
+  <if_sid>100220</if_sid>
+  <list field="win.eventdata.subjectUserSid"
+        lookup="not_match_key">etc/lists/nullguard-authorized-actors</list>
+  <description>NullGuard HIGH: Administrators changed by unauthorized actor. Actor: $(win.eventdata.subjectUserName), Member: $(win.eventdata.memberSid)</description>
+  <mitre><id>T1098.007</id></mitre>
+  <group>privileged_group_change,suspicious_admin_activity,</group>
+</rule>
+
+<rule id="100225" level="12">
+  <if_sid>100220</if_sid>
+  <list field="win.eventdata.subjectUserSid"
+        lookup="match_key">etc/lists/nullguard-authorized-actors</list>
+  <field name="win.eventdata.subjectUserSid"
+         type="pcre2" negate="yes">^S-1-5-18$</field>
+  <list field="win.eventdata.memberSid"
+        lookup="not_match_key">etc/lists/nullguard-approved-admin-members</list>
+  <description>NullGuard HIGH: Authorized actor added unapproved Administrators member. Actor: $(win.eventdata.subjectUserName), Member: $(win.eventdata.memberSid)</description>
+  <mitre><id>T1098.007</id></mitre>
+  <group>privileged_group_change,unapproved_admin_membership,</group>
+</rule>
+
+  <!-- SYSTEM modifying local Administrators -->
+  <rule id="100227" level="8">
+    <if_sid>100220</if_sid>
+
+    <field name="win.eventdata.subjectUserSid"
+           type="pcre2">^S-1-5-18$</field>
+
+    <description>NullGuard MEDIUM: SYSTEM modified local Administrators membership. Review required. Member: $(win.eventdata.memberSid)</description>
+
+    <mitre>
+      <id>T1098.007</id>
+    </mitre>
+
+    <group>privileged_group_change,system_admin_activity,</group>
+  </rule>
+
+
+</group>

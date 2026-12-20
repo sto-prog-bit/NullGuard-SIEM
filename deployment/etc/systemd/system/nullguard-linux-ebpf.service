@@ -1,0 +1,21 @@
+[Unit]
+Description=NullGuard Linux eBPF Telemetry and Detection
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/nullguard-linux-ebpf
+WorkingDirectory=/home/nullguard/nullguard
+
+Restart=on-failure
+RestartSec=5
+
+KillMode=control-group
+TimeoutStopSec=15
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nullguard-linux-ebpf
+
+[Install]
+WantedBy=multi-user.target

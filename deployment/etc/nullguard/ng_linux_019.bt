@@ -1,0 +1,242 @@
+BEGIN { printf("NG_READY\n"); }
+
+kprobe:__x64_sys_execve
+{
+    $self = (struct task_struct *)curtask;
+    $selfpid = $self->group_leader->thread_pid;
+    if ($selfpid->numbers[$selfpid->level].ns->ns.inum == $1 && pid(curr_ns) > 0) {
+        $task = (struct task_struct *)curtask;
+        $leader = $task->group_leader;
+        $p = $leader->thread_pid;
+        $ns = $p->numbers[$p->level].ns->ns.inum;
+        $parent = $task->real_parent;
+        $pl = $parent->group_leader;
+        $pp = $pl->thread_pid;
+        $lppid = 0;
+        $pstart = 0;
+        if ($pp->numbers[$pp->level].ns->ns.inum == $ns) {
+            $lppid = $pp->numbers[$pp->level].nr;
+            $pstart = (int64)$pl->start_boottime;
+        }
+        $sid = 0;
+        $sp = $task->signal->pids[3];
+        if ($sp != 0) {
+            if ($sp->numbers[$sp->level].ns->ns.inum == $ns) {
+                $sid = $sp->numbers[$sp->level].nr;
+            }
+        }
+        $origin = (int64)-1;
+        $originpid = 0;
+        $originstart = 0;
+        if (uid != 0) {
+            $origin = (int64)uid;
+            $originpid = (int64)pid(curr_ns);
+            $originstart = (int64)$leader->start_boottime;
+        } else {
+            $a = $parent;
+            $i = 0;
+            while ($i < 8) {
+                $al = $a->group_leader;
+                $ap = $al->thread_pid;
+                if ($ap->numbers[$ap->level].ns->ns.inum != $ns) { break; }
+                if ($a->cred->uid.val != 0) {
+                    $origin = (int64)$a->cred->uid.val;
+                    $originpid = $ap->numbers[$ap->level].nr;
+                    $originstart = (int64)$al->start_boottime;
+                    break;
+                }
+                $a = $a->real_parent;
+                $i++;
+            }
+        }
+        $regs = (struct pt_regs *)arg0;
+        $file = str(uptr($regs->di), 32);
+        $label = 0;
+        $upload = 0;
+        $found = (uint64)0;
+        $complete = 0;
+        $count = 0;
+        if ($file == "/usr/bin/curl") {
+            $label = 1;
+            $argv = (uint64 *)uptr($regs->si);
+
+
+            $idx = (uint64)1;
+            while ($idx <= 16) {
+                $ptr = $argv[$idx];
+                if ($ptr == 0) { $complete = 1; break; }
+                $head = *(uint16 *)uptr($ptr);
+                $match = 0;
+                if ($head == 0x542d) {
+                    if (*(uint8 *)uptr($ptr + 2) == 0) { $match = 1; }
+                }
+                if ($head == 0x2d2d) {
+                    if (*(uint64 *)uptr($ptr + 2) == 0x662d64616f6c7075 &&
+                        *(uint32 *)uptr($ptr + 10) == 0x00656c69) { $match = 1; }
+                    if (*(uint8 *)uptr($ptr + 2) == 0) { $complete = 1; break; }
+                }
+                if ($match == 1) {
+                    $upload = 1;
+                    $count++;
+                    $next = $argv[$idx + 1];
+                    if ($next == 0) { $found = (uint64)0; break; }
+                    $found = $next;
+                    $idx++;
+                }
+                $idx++;
+            }
+            if ($idx == 17 && $argv[(uint64)17] == 0) { $complete = 1; }
+        } else if ($file == "/usr/bin/bash" || $file == "/bin/bash") {
+            $label = 2;
+        } else if ($file == "/usr/bin/sh" || $file == "/bin/sh") {
+            $label = 3;
+        } else if ($file == "/usr/bin/dash" || $file == "/bin/dash") {
+            $label = 4;
+        } else if ($file == "/usr/bin/zsh" || $file == "/bin/zsh") {
+            $label = 5;
+        } else if ($file == "/usr/bin/sudo") {
+            $label = 6;
+        } else if ($file == "/usr/sbin/sshd") {
+            $label = 7;
+        } else if ($file == "/usr/lib/openssh/sshd-session") {
+            $label = 8;
+        } else if ($file == "/usr/bin/python3") {
+            $label = 9;
+        }
+        if ($found != 0 && $count == 1 && $complete == 1) {
+            printf("NG_EXEC3P|%u|%u|%u|%u|%u|%u|%u|%llu|%llu|%u|%lld|%u|%llu|%d|%d|%s\n", pid(init), pid(curr_ns), $parent->tgid, $lppid, uid, $task->cred->euid.val, $ns, $leader->start_boottime, $pstart, $sid, $origin, $originpid, $originstart, $label, $upload, str(uptr($found), 95));
+        } else {
+            printf("NG_EXEC3|%u|%u|%u|%u|%u|%u|%u|%llu|%llu|%u|%lld|%u|%llu|%d|%d\n", pid(init), pid(curr_ns), $parent->tgid, $lppid, uid, $task->cred->euid.val, $ns, $leader->start_boottime, $pstart, $sid, $origin, $originpid, $originstart, $label, $upload);
+        }
+    }
+}
+
+kprobe:tcp_v4_connect
+/comm == "curl"/
+{
+    $self = (struct task_struct *)curtask;
+    $selfpid = $self->group_leader->thread_pid;
+    if ($selfpid->numbers[$selfpid->level].ns->ns.inum == $1 && pid(curr_ns) > 0) {
+        $task = (struct task_struct *)curtask;
+        $leader = $task->group_leader;
+        $p = $leader->thread_pid;
+        $ns = $p->numbers[$p->level].ns->ns.inum;
+        $parent = $task->real_parent;
+        $pl = $parent->group_leader;
+        $pp = $pl->thread_pid;
+        $lppid = 0;
+        $pstart = 0;
+        if ($pp->numbers[$pp->level].ns->ns.inum == $ns) {
+            $lppid = $pp->numbers[$pp->level].nr;
+            $pstart = (int64)$pl->start_boottime;
+        }
+        $sid = 0;
+        $sp = $task->signal->pids[3];
+        if ($sp != 0) {
+            if ($sp->numbers[$sp->level].ns->ns.inum == $ns) {
+                $sid = $sp->numbers[$sp->level].nr;
+            }
+        }
+        $origin = (int64)-1;
+        $originpid = 0;
+        $originstart = 0;
+        if (uid != 0) {
+            $origin = (int64)uid;
+            $originpid = (int64)pid(curr_ns);
+            $originstart = (int64)$leader->start_boottime;
+        } else {
+            $a = $parent;
+            $i = 0;
+            while ($i < 8) {
+                $al = $a->group_leader;
+                $ap = $al->thread_pid;
+                if ($ap->numbers[$ap->level].ns->ns.inum != $ns) { break; }
+                if ($a->cred->uid.val != 0) {
+                    $origin = (int64)$a->cred->uid.val;
+                    $originpid = $ap->numbers[$ap->level].nr;
+                    $originstart = (int64)$al->start_boottime;
+                    break;
+                }
+                $a = $a->real_parent;
+                $i++;
+            }
+        }
+        $dst = (struct sockaddr_in *)arg1;
+        printf("NG_TCP43|%u|%u|%u|%u|%u|%u|%u|%llu|%llu|%u|%lld|%u|%llu|%s|%d\n", pid(init), pid(curr_ns), $parent->tgid, $lppid, uid, $task->cred->euid.val, $ns, $leader->start_boottime, $pstart, $sid, $origin, $originpid, $originstart, ntop($dst->sin_addr.s_addr), bswap($dst->sin_port));
+    }
+}
+
+kprobe:tcp_v6_connect
+/comm == "curl" || comm == "python3"/
+{
+    $self = (struct task_struct *)curtask;
+    $selfpid = $self->group_leader->thread_pid;
+    if ($selfpid->numbers[$selfpid->level].ns->ns.inum == $1 && pid(curr_ns) > 0) {
+        $task = (struct task_struct *)curtask;
+        $leader = $task->group_leader;
+        $p = $leader->thread_pid;
+        $ns = $p->numbers[$p->level].ns->ns.inum;
+        $parent = $task->real_parent;
+        $pl = $parent->group_leader;
+        $pp = $pl->thread_pid;
+        $lppid = 0;
+        $pstart = 0;
+        if ($pp->numbers[$pp->level].ns->ns.inum == $ns) {
+            $lppid = $pp->numbers[$pp->level].nr;
+            $pstart = (int64)$pl->start_boottime;
+        }
+        $sid = 0;
+        $sp = $task->signal->pids[3];
+        if ($sp != 0) {
+            if ($sp->numbers[$sp->level].ns->ns.inum == $ns) {
+                $sid = $sp->numbers[$sp->level].nr;
+            }
+        }
+        $origin = (int64)-1;
+        $originpid = 0;
+        $originstart = 0;
+        if (uid != 0) {
+            $origin = (int64)uid;
+            $originpid = (int64)pid(curr_ns);
+            $originstart = (int64)$leader->start_boottime;
+        } else {
+            $a = $parent;
+            $i = 0;
+            while ($i < 8) {
+                $al = $a->group_leader;
+                $ap = $al->thread_pid;
+                if ($ap->numbers[$ap->level].ns->ns.inum != $ns) { break; }
+                if ($a->cred->uid.val != 0) {
+                    $origin = (int64)$a->cred->uid.val;
+                    $originpid = $ap->numbers[$ap->level].nr;
+                    $originstart = (int64)$al->start_boottime;
+                    break;
+                }
+                $a = $a->real_parent;
+                $i++;
+            }
+        }
+        printf("NG_TCP63|%u|%u|%u|%u|%u|%u|%u|%llu|%llu|%u|%lld|%u|%llu|%s|%rh\n", pid(init), pid(curr_ns), $parent->tgid, $lppid, uid, $task->cred->euid.val, $ns, $leader->start_boottime, $pstart, $sid, $origin, $originpid, $originstart, comm, buf(arg1, 28));
+    }
+}
+
+
+rawtracepoint:vmlinux:sched_process_fork
+{
+    $child = (struct task_struct *)arg1;
+    if ($child->pid == $child->tgid) {
+        $cp = $child->thread_pid;
+        $ns = $cp->numbers[$cp->level].ns->ns.inum;
+        if ($ns == $1) {
+            $parent = $child->real_parent->group_leader;
+            $pp = $parent->thread_pid;
+            if ($pp->numbers[$pp->level].ns->ns.inum == $ns) {
+                printf("NG_FORK|%u|%u|%u|%llu|%u|%u|%llu\n",
+                    $ns, $child->tgid, $cp->numbers[$cp->level].nr,
+                    $child->start_boottime,
+                    $parent->tgid, $pp->numbers[$pp->level].nr,
+                    $parent->start_boottime);
+            }
+        }
+    }
+}

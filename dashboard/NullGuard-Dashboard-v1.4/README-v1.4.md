@@ -1,0 +1,5 @@
+# NullGuard v1.4 — Final Evaluation edition
+
+Separate deployment from v1.3. Existing virtual environment, loopback and Tailscale configuration unchanged. No production DB writes or changes to detection services. The Evaluation page adds synthetic scenario-conditioned benchmark accuracy, isolated correlation latency with modelled timer waits, and manual browser observation latency (8/10 valid, 2 invalid, one clock discrepancy retained). All eight source files and hashes are included; do not expose this archive publicly because source CSVs include local paths and telemetry identifiers. Production-wide accuracy, production Phase 3 transition latency and maximum ingestion throughput remain unestablished. Earlier resource and replay measurement limitations remain applicable.
+
+Run `../.venv/bin/python -B -m unittest -v test_data test_v12 test_evaluation`. Install included user service, daemon-reload, restart dashboard only. Rollback: reinstall v1.3 service from its original directory, daemon-reload and restart. README.md documents historical v1.2 setup; this file supersedes its deployment instructions. Browser validation on target machine required.

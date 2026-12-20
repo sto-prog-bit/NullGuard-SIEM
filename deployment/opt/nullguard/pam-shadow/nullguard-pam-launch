@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+NS=$(stat -Lc '%i' /proc/self/ns/pid)
+mount -t tmpfs -o size=1m,mode=0755 tmpfs "/lib/modules/$(uname -r)"
+env BPFTRACE_BTF=/sys/kernel/btf/vmlinux BPFTRACE_MAX_STRLEN=32 BPFTRACE_ON_STACK_LIMIT=16 \
+ /opt/nullguard/bpftrace-0.24.2/bpftrace -q -B line /opt/nullguard/pam-shadow/ng_pam_shadow.bt "$NS" 2>&1 \
+ | runuser -u nullguard -- /usr/bin/python3 -B -u /opt/nullguard/pam-shadow/pam_live.py --db /home/nullguard/nullguard/database/nullguard.db --spool /home/nullguard/nullguard/logs/pam-shadow

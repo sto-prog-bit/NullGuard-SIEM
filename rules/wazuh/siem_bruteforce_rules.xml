@@ -1,0 +1,52 @@
+<group name="siem_project,windows,authentication,">
+
+ <!-- Account-based Windows brute force -->
+  <rule id="100210" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>NullGuard: Repeated failed Windows logons for $(win.eventdata.targetUserName) - possible brute force</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failed,brute_force,custom_detection,</group>
+  </rule>
+
+
+  <!-- Source-based Windows brute force -->
+  <rule id="100211" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+
+    <field name="win.eventdata.ipAddress" type="pcre2">^(?!127\.|0\.0\.0\.0$)(?:[0-9]{1,3}\.){3}[0-9]{1,3}$</field>
+
+    <same_field>win.eventdata.ipAddress</same_field>
+
+    <description>NullGuard HIGH: Repeated Windows logon failures from source IP $(win.eventdata.ipAddress)</description>
+
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+
+    <group>authentication_failed,brute_force,source_based_detection,</group>
+  </rule>
+
+  <!-- Possible Windows password spraying -->
+  <rule id="100212" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+
+    <field name="win.eventdata.ipAddress" type="pcre2">^(?!127\.|0\.0\.0\.0$)(?:[0-9]{1,3}\.){3}[0-9]{1,3}$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">^.+$</field>
+
+    <same_field>win.eventdata.ipAddress</same_field>
+    <different_field>win.eventdata.targetUserName</different_field>
+
+    <description>NullGuard HIGH: Possible password spraying from $(win.eventdata.ipAddress) against multiple Windows accounts</description>
+
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+
+    <group>authentication_failed,brute_force,password_spraying,</group>
+  </rule>
+
+
+</group>
