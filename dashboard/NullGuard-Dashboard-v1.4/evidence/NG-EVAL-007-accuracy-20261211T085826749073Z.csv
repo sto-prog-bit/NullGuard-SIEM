@@ -1,0 +1,141 @@
+scenario,case,variant,time_scale,expected_full,observed_full,observed_phase,other_full,classification,fixture_events,conflicts,offline_runtime_ms
+NG-SCENARIO-001,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,4,0,2.912
+NG-SCENARIO-001,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,4,0,0.447
+NG-SCENARIO-001,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,4,0,0.381
+NG-SCENARIO-001,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,4,0,0.386
+NG-SCENARIO-001,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,4,0,0.341
+NG-SCENARIO-001,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,4,0,0.33
+NG-SCENARIO-001,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,4,0,0.357
+NG-SCENARIO-001,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,4,0,0.365
+NG-SCENARIO-001,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,4,0,0.331
+NG-SCENARIO-001,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,4,0,0.321
+NG-SCENARIO-001,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,3,0,0.302
+NG-SCENARIO-001,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,3,0,0.289
+NG-SCENARIO-001,NEG-03,final anchor absent,0.925,0,0,2,0,TN,3,0,0.294
+NG-SCENARIO-001,NEG-04,final before sequence,0.96,0,0,2,0,TN,4,0,0.415
+NG-SCENARIO-001,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,4,0,0.336
+NG-SCENARIO-001,NEG-06,final on different host,1.03,0,0,2,0,TN,4,0,0.338
+NG-SCENARIO-001,NEG-07,middle on different host,1.065,0,0,1,0,TN,4,0,0.314
+NG-SCENARIO-001,NEG-08,final on different agent,1.1,0,0,2,0,TN,4,0,0.326
+NG-SCENARIO-001,NEG-09,unrelated account membership,1.135,0,0,2,0,TN,4,0,0.36
+NG-SCENARIO-001,NEG-10,unrelated login source,1.17,0,0,1,0,TN,4,0,0.322
+NG-SCENARIO-002,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,5,0,0.471
+NG-SCENARIO-002,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,5,0,0.595
+NG-SCENARIO-002,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,5,0,0.427
+NG-SCENARIO-002,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,5,0,0.359
+NG-SCENARIO-002,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,5,0,0.349
+NG-SCENARIO-002,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,5,0,0.367
+NG-SCENARIO-002,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,5,0,0.366
+NG-SCENARIO-002,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,5,0,0.354
+NG-SCENARIO-002,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,5,0,0.346
+NG-SCENARIO-002,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,5,0,0.34
+NG-SCENARIO-002,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,4,0,0.317
+NG-SCENARIO-002,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,4,0,0.296
+NG-SCENARIO-002,NEG-03,final anchor absent,0.925,0,0,2,0,TN,4,0,0.307
+NG-SCENARIO-002,NEG-04,final before sequence,0.96,0,0,2,0,TN,5,0,0.344
+NG-SCENARIO-002,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,5,0,0.34
+NG-SCENARIO-002,NEG-06,final on different host,1.03,0,0,2,0,TN,5,0,0.361
+NG-SCENARIO-002,NEG-07,middle on different host,1.065,0,0,1,0,TN,5,0,0.322
+NG-SCENARIO-002,NEG-08,final on different agent,1.1,0,0,2,0,TN,5,0,0.399
+NG-SCENARIO-002,NEG-09,unrelated privileged session,1.135,0,0,2,0,TN,5,0,0.424
+NG-SCENARIO-002,NEG-10,unrelated member SID,1.17,0,0,1,0,TN,5,0,0.586
+NG-SCENARIO-003,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,5,0,0.911
+NG-SCENARIO-003,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,5,0,0.584
+NG-SCENARIO-003,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,5,0,0.472
+NG-SCENARIO-003,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,5,0,0.43
+NG-SCENARIO-003,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,5,0,0.422
+NG-SCENARIO-003,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,5,0,0.461
+NG-SCENARIO-003,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,5,0,0.44
+NG-SCENARIO-003,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,5,0,0.44
+NG-SCENARIO-003,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,5,0,0.449
+NG-SCENARIO-003,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,5,0,0.468
+NG-SCENARIO-003,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,4,0,0.359
+NG-SCENARIO-003,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,4,0,0.446
+NG-SCENARIO-003,NEG-03,final anchor absent,0.925,0,0,2,0,TN,4,0,0.426
+NG-SCENARIO-003,NEG-04,final before sequence,0.96,0,0,2,0,TN,5,0,0.474
+NG-SCENARIO-003,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,5,0,0.441
+NG-SCENARIO-003,NEG-06,final on different host,1.03,0,0,2,0,TN,5,0,0.439
+NG-SCENARIO-003,NEG-07,middle on different host,1.065,0,0,1,0,TN,5,0,0.42
+NG-SCENARIO-003,NEG-08,final on different agent,1.1,0,0,2,0,TN,5,0,0.421
+NG-SCENARIO-003,NEG-09,unrelated FIM process,1.135,0,0,2,0,TN,5,0,0.407
+NG-SCENARIO-003,NEG-10,unrelated FIM account,1.17,0,0,2,0,TN,5,0,0.422
+NG-SCENARIO-004,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,4,0,0.452
+NG-SCENARIO-004,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,4,0,0.366
+NG-SCENARIO-004,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,4,0,0.333
+NG-SCENARIO-004,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,4,0,0.32
+NG-SCENARIO-004,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,4,0,0.39
+NG-SCENARIO-004,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,4,0,0.328
+NG-SCENARIO-004,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,4,0,0.345
+NG-SCENARIO-004,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,4,0,0.33
+NG-SCENARIO-004,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,4,0,0.334
+NG-SCENARIO-004,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,4,0,0.324
+NG-SCENARIO-004,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,3,0,0.296
+NG-SCENARIO-004,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,3,0,0.347
+NG-SCENARIO-004,NEG-03,final anchor absent,0.925,0,0,2,0,TN,3,0,0.34
+NG-SCENARIO-004,NEG-04,final before sequence,0.96,0,0,2,0,TN,4,0,0.347
+NG-SCENARIO-004,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,4,0,0.413
+NG-SCENARIO-004,NEG-06,final on different host,1.03,0,0,2,0,TN,4,0,0.421
+NG-SCENARIO-004,NEG-07,middle on different host,1.065,0,0,1,0,TN,4,0,0.384
+NG-SCENARIO-004,NEG-08,final on different agent,1.1,0,0,2,0,TN,4,0,0.352
+NG-SCENARIO-004,NEG-09,unrelated network process,1.135,0,0,2,0,TN,4,0,0.319
+NG-SCENARIO-004,NEG-10,"same network observation, not distinct evidence",1.17,0,0,2,0,TN,4,0,0.33
+NG-SCENARIO-005,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,11,0,1.163
+NG-SCENARIO-005,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,11,0,0.951
+NG-SCENARIO-005,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,11,0,0.897
+NG-SCENARIO-005,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,11,0,0.789
+NG-SCENARIO-005,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,11,0,0.779
+NG-SCENARIO-005,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,11,0,0.774
+NG-SCENARIO-005,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,11,0,0.771
+NG-SCENARIO-005,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,11,0,0.768
+NG-SCENARIO-005,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,11,0,0.788
+NG-SCENARIO-005,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,11,0,0.747
+NG-SCENARIO-005,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,6,0,0.623
+NG-SCENARIO-005,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,10,0,0.676
+NG-SCENARIO-005,NEG-03,final anchor absent,0.925,0,0,2,0,TN,10,0,0.556
+NG-SCENARIO-005,NEG-04,final before sequence,0.96,0,0,2,0,TN,11,0,0.692
+NG-SCENARIO-005,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,11,0,0.758
+NG-SCENARIO-005,NEG-06,final on different host,1.03,0,0,2,0,TN,11,0,0.779
+NG-SCENARIO-005,NEG-07,middle on different host,1.065,0,0,1,0,TN,11,0,0.772
+NG-SCENARIO-005,NEG-08,final on different agent,1.1,0,0,2,0,TN,11,0,0.653
+NG-SCENARIO-005,NEG-09,SSH session attribution absent,1.135,0,0,2,0,TN,11,0,0.731
+NG-SCENARIO-005,NEG-10,only four authentication failures,1.17,0,0,0,0,TN,10,0,0.74
+NG-SCENARIO-006,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,11,0,1.493
+NG-SCENARIO-006,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,11,0,1.291
+NG-SCENARIO-006,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,11,0,1.246
+NG-SCENARIO-006,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,11,0,1.249
+NG-SCENARIO-006,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,11,0,1.274
+NG-SCENARIO-006,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,11,0,1.279
+NG-SCENARIO-006,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,11,0,1.409
+NG-SCENARIO-006,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,11,0,1.368
+NG-SCENARIO-006,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,11,0,1.491
+NG-SCENARIO-006,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,11,0,1.267
+NG-SCENARIO-006,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,6,0,0.654
+NG-SCENARIO-006,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,10,0,1.093
+NG-SCENARIO-006,NEG-03,final anchor absent,0.925,0,0,2,0,TN,10,0,1.134
+NG-SCENARIO-006,NEG-04,final before sequence,0.96,0,0,2,0,TN,11,0,1.138
+NG-SCENARIO-006,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,11,0,1.148
+NG-SCENARIO-006,NEG-06,final on different host,1.03,0,0,2,0,TN,11,0,1.175
+NG-SCENARIO-006,NEG-07,middle on different host,1.065,0,0,1,0,TN,11,0,1.167
+NG-SCENARIO-006,NEG-08,final on different agent,1.1,0,0,2,0,TN,11,0,1.211
+NG-SCENARIO-006,NEG-09,only four PAM failures,1.135,0,0,0,0,TN,10,0,1.065
+NG-SCENARIO-006,NEG-10,nonprivileged FIM actor,1.17,0,0,2,0,TN,11,0,1.488
+NG-SCENARIO-007,POS-01,timing scale + background + shuffled insertion,0.855,1,1,3,0,TP,9,0,1.226
+NG-SCENARIO-007,POS-02,timing scale + background + shuffled insertion,0.89,1,1,3,0,TP,9,0,0.916
+NG-SCENARIO-007,POS-03,timing scale + background + shuffled insertion,0.925,1,1,3,0,TP,9,0,0.836
+NG-SCENARIO-007,POS-04,timing scale + background + shuffled insertion,0.96,1,1,3,0,TP,9,0,0.871
+NG-SCENARIO-007,POS-05,timing scale + background + shuffled insertion,0.995,1,1,3,0,TP,9,0,0.794
+NG-SCENARIO-007,POS-06,timing scale + background + shuffled insertion,1.03,1,1,3,0,TP,9,0,0.815
+NG-SCENARIO-007,POS-07,timing scale + background + shuffled insertion,1.065,1,1,3,0,TP,9,0,0.846
+NG-SCENARIO-007,POS-08,timing scale + background + shuffled insertion,1.1,1,1,3,0,TP,9,0,0.855
+NG-SCENARIO-007,POS-09,timing scale + background + shuffled insertion,1.135,1,1,3,0,TP,9,0,0.811
+NG-SCENARIO-007,POS-10,timing scale + background + shuffled insertion,1.17,1,1,3,0,TP,9,0,0.806
+NG-SCENARIO-007,NEG-01,initial indicators absent,0.855,0,0,0,0,TN,8,0,0.62
+NG-SCENARIO-007,NEG-02,middle anchor absent,0.89,0,0,1,0,TN,8,0,0.961
+NG-SCENARIO-007,NEG-03,final anchor absent,0.925,0,0,2,0,TN,8,0,0.716
+NG-SCENARIO-007,NEG-04,final before sequence,0.96,0,0,2,0,TN,9,0,0.906
+NG-SCENARIO-007,NEG-05,final outside correlation window,0.995,0,0,2,0,TN,9,0,0.821
+NG-SCENARIO-007,NEG-06,final on different host,1.03,0,0,2,0,TN,9,0,0.743
+NG-SCENARIO-007,NEG-07,middle on different host,1.065,0,0,1,0,TN,9,0,0.79
+NG-SCENARIO-007,NEG-08,final on different agent,1.1,0,0,2,0,TN,9,0,0.726
+NG-SCENARIO-007,NEG-09,upload source evidence absent,1.135,0,0,2,0,TN,8,0,0.74
+NG-SCENARIO-007,NEG-10,different upload file,1.17,0,0,2,0,TN,9,0,0.818

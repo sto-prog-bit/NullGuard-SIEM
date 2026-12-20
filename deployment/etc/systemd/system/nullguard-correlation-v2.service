@@ -1,0 +1,25 @@
+[Unit]
+Description=NullGuard Rule-Based Incident Correlation v2.4-PAM
+After=wazuh-manager.service nullguard-linux-ebpf.service nullguard-pam-shadow.service
+
+[Service]
+Type=oneshot
+User=nullguard
+WorkingDirectory=/opt/nullguard/correlation-v2.4-pam
+EnvironmentFile=/etc/nullguard/correlation.env
+
+ExecStart=/usr/bin/python3 -B /opt/nullguard/correlation-v2.4-pam/health_gate.py \
+  --db ${NG_DATABASE} \
+  --since ${NG_SINCE} \
+  --lab-path ${NG_LINUX_FIM_PATH} \
+  --lab-path ${NG_WINDOWS_FIM_PATH} \
+  --pam-cutover ${NG_PAM_CUTOVER} \
+  --max-events ${NG_MAX_EVENTS} \
+  --write
+
+TimeoutStartSec=180
+NoNewPrivileges=true
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/home/nullguard/nullguard/database
+PrivateTmp=true

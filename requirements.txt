@@ -1,0 +1,2 @@
+# NullGuard SIEM - Python dependencies
+-r dashboard/NullGuard-Dashboard-v1.4/requirements.txt

@@ -1,0 +1,14 @@
+
+<group name="nullguard,windows,sysmon,">
+
+  <rule id="100230" level="12">
+    <if_sid>92057</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:^|\s)-(?:NoProfile|nop)\b</field>
+    <description>NullGuard: PowerShell spawned encoded PowerShell child with NoProfile</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>powershell_execution,suspicious_command,</group>
+  </rule>
+
+</group>

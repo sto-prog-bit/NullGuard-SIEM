@@ -1,0 +1,4 @@
+
+# Preserve evaluation evidence integrity
+dashboard/NullGuard-Dashboard-v1.4/evidence/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+dashboard/NullGuard-Dashboard-v1.4/evidence/*.json -text

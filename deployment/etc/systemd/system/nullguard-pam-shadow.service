@@ -1,0 +1,15 @@
+[Unit]
+Description=NullGuard PAM return telemetry (shadow mode)
+After=nullguard-linux-ebpf.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/unshare --mount --propagation private /opt/nullguard/pam-shadow/nullguard-pam-launch
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=15
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

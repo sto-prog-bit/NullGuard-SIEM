@@ -1,0 +1,16 @@
+[Unit]
+Description=NullGuard read-only SOC dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/nullguard/dashboard/NullGuard-Dashboard-v1.4
+Environment=NULLGUARD_DB=%h/nullguard/database/nullguard.db
+ExecStart=%h/nullguard/dashboard/.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run NullGuard correlation every 30 seconds after each completed cycle
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=nullguard-correlation-v2.service
+
+[Install]
+WantedBy=timers.target

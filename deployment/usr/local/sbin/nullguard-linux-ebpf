@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=/home/nullguard/nullguard
+RUNUSER=/usr/sbin/runuser
+"$RUNUSER" -u nullguard -- /usr/bin/python3 -B "$ROOT/normalizer/linux_ebpf_ingest.py"
+"$RUNUSER" -u nullguard -- /usr/bin/python3 -B "$ROOT/normalizer/linux_decision_store.py"
+NS=$(stat -Lc '%i' /proc/self/ns/pid)
+export NS
+exec /bin/bash -o pipefail -c '
+    /usr/bin/unshare --mount --propagation private /bin/bash -c '\''set -e; mount -t tmpfs -o size=1m,mode=0755 tmpfs "/lib/modules/$(uname -r)"; exec env BPFTRACE_BTF=/sys/kernel/btf/vmlinux BPFTRACE_MAX_STRLEN=96 BPFTRACE_ON_STACK_LIMIT=128 "$@"'\'' bash /opt/nullguard/bpftrace-0.24.2/bpftrace -q -f json -B line /etc/nullguard/ng_linux_019.bt "$NS" \
+    | /usr/sbin/runuser -u nullguard -- /usr/bin/python3 -B -u /home/nullguard/nullguard/collectors/linux_collector_v5.py --namespace "$NS" \
+    | /usr/sbin/runuser -u nullguard -- /usr/bin/python3 -B -u /home/nullguard/nullguard/normalizer/linux_ebpf_live_v2.py
+'
