@@ -96,6 +96,18 @@ The investigation dashboard provides:
 - Event evidence inspection
 - Evaluation metrics
 
+
+### Dashboard Screenshots
+
+![NullGuard Dashboard](file_000000003e748210ba80dd5c709641ec.webp)
+
+![NullGuard Investigation](file_00000000a984821086ae3e9c2f027007.webp)
+
+![NullGuard Security Monitoring](file_00000000fcc0820aa5b966857bd7ebfc.png)
+
+![NullGuard Dashboard Analysis](file_000000001dc082468c215d901380f0ba.webp)
+
+
 ## Future Development
 
 - Dedicated server infrastructure
