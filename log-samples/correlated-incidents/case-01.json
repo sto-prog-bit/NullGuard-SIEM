@@ -1,0 +1,51 @@
+{
+  "scenario": "NG-CORR-001",
+  "severity": 15,
+  "phases": [
+    {
+      "phase": 1,
+      "offset_seconds": 0.0,
+      "rule_id": 100210,
+      "severity": 10,
+      "mitre_ids": [
+        "T1110"
+      ],
+      "detection": "Repeated Windows logon failures by account",
+      "event_code": 4625,
+      "category": "WINDOWS",
+      "hostname": "host-01",
+      "username": "user-01",
+      "target_username": "user-01",
+      "source_ip": "ip-01"
+    },
+    {
+      "phase": 2,
+      "offset_seconds": 39.767,
+      "rule_id": 60106,
+      "severity": 3,
+      "mitre_ids": [
+        "T1078"
+      ],
+      "event_code": 4624,
+      "category": "WINDOWS",
+      "hostname": "host-01",
+      "username": "user-01",
+      "target_username": "user-01",
+      "source_ip": "ip-01"
+    },
+    {
+      "phase": 3,
+      "offset_seconds": 47.177,
+      "rule_id": 100225,
+      "severity": 12,
+      "mitre_ids": [],
+      "detection": "Unapproved addition to Administrators",
+      "event_code": 4732,
+      "category": "WINDOWS",
+      "hostname": "host-01",
+      "username": "user-02",
+      "actor_username": "user-03",
+      "target_username": "user-02"
+    }
+  ]
+}

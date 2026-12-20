@@ -1,0 +1,45 @@
+{
+  "scenario": "NG-CORR-004",
+  "severity": 14,
+  "phases": [
+    {
+      "phase": 1,
+      "offset_seconds": 0.0,
+      "rule_id": 100225,
+      "severity": 12,
+      "mitre_ids": [],
+      "detection": "Unapproved addition to Administrators",
+      "event_code": 4732,
+      "category": "WINDOWS",
+      "hostname": "host-01",
+      "username": "user-01",
+      "actor_username": "user-02",
+      "target_username": "user-01"
+    },
+    {
+      "phase": 2,
+      "offset_seconds": 10.437,
+      "rule_id": 100230,
+      "severity": 12,
+      "mitre_ids": [
+        "T1059.001"
+      ],
+      "detection": "Suspicious encoded PowerShell execution",
+      "event_code": 1,
+      "category": "WINDOWS",
+      "process_name": "powershell.exe",
+      "hostname": "host-01",
+      "username": "user-03",
+      "actor_username": "user-03"
+    },
+    {
+      "phase": 3,
+      "offset_seconds": 11.433,
+      "rule_id": 554,
+      "severity": 5,
+      "mitre_ids": [],
+      "category": "FIM",
+      "hostname": "host-01"
+    }
+  ]
+}

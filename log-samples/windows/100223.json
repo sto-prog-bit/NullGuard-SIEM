@@ -1,0 +1,12 @@
+{
+  "rule_id": 100223,
+  "severity": 6,
+  "mitre_ids": [],
+  "detection": "Local security group member added",
+  "event_code": 4732,
+  "category": "WINDOWS",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-02",
+  "target_username": "user-01"
+}

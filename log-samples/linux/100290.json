@@ -1,0 +1,10 @@
+{
+  "rule_id": 100290,
+  "severity": 8,
+  "mitre_ids": [],
+  "detection": "Possible Linux upload to an unknown destination",
+  "category": "LINUX",
+  "process_name": "curl",
+  "hostname": "host-01",
+  "destination_ip": "ip-01"
+}

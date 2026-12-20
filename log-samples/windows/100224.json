@@ -1,0 +1,9 @@
+{
+  "rule_id": 100224,
+  "severity": 12,
+  "mitre_ids": [],
+  "detection": "Administrators change by an unrecognized actor",
+  "event_code": 4732,
+  "category": "WINDOWS",
+  "hostname": "host-01"
+}

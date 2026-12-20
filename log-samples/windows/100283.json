@@ -1,0 +1,14 @@
+{
+  "rule_id": 100283,
+  "severity": 10,
+  "mitre_ids": [],
+  "detection": "Windows connection to a denylisted destination",
+  "event_code": 3,
+  "category": "WINDOWS",
+  "process_name": "powershell.exe",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-01",
+  "source_ip": "ip-01",
+  "destination_ip": "ip-02"
+}

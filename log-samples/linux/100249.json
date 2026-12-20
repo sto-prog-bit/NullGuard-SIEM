@@ -1,0 +1,11 @@
+{
+  "rule_id": 100249,
+  "severity": 5,
+  "mitre_ids": [],
+  "detection": "Failed sudo authentication",
+  "category": "LINUX",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-01",
+  "target_username": "user-01"
+}

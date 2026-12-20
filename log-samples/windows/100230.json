@@ -1,0 +1,14 @@
+{
+  "rule_id": 100230,
+  "severity": 12,
+  "mitre_ids": [
+    "T1059.001"
+  ],
+  "detection": "Suspicious encoded PowerShell execution",
+  "event_code": 1,
+  "category": "WINDOWS",
+  "process_name": "powershell.exe",
+  "hostname": "host-01",
+  "username": "user-01",
+  "actor_username": "user-01"
+}

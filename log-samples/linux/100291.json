@@ -1,0 +1,10 @@
+{
+  "rule_id": 100291,
+  "severity": 12,
+  "mitre_ids": [],
+  "detection": "Possible Linux upload to a denylisted destination",
+  "category": "LINUX",
+  "process_name": "curl",
+  "hostname": "host-01",
+  "destination_ip": "ip-01"
+}
